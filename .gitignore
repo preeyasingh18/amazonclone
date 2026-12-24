@@ -1,0 +1,13 @@
+# Applies to the whole project (frontend/ and backend/)
+
+# Installed packages (recreated by "npm install")
+node_modules
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Build output and logs
+dist
+*.log

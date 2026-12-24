@@ -1,0 +1,55 @@
+.site-header {
+  background: #131921;
+  padding: 14px 24px;
+}
+
+.site-header__logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page__title {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* Loading, error and empty messages */
+.page__message {
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: #555;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.page__message--error {
+  color: #b12704;
+  border-color: #e6b8ae;
+}
+
+.page__message--error p {
+  margin: 0 0 16px;
+}
+
+.page__message--error .btn {
+  flex: none;
+  padding: 8px 24px;
+}
+
+/* Responsive grid: as many 240px+ columns as fit the screen */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
