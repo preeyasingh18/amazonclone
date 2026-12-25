@@ -1,0 +1,71 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #007185;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Image on the left, text on the right */
+.product-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.product-details__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+  background: #e8eef5;
+}
+
+.product-details__name {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111;
+}
+
+.product-details__price {
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #b12704;
+}
+
+.product-details__description {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.product-details__button {
+  padding: 10px 40px;
+  font-size: 15px;
+}
+
+/* On small screens, stack the image above the text */
+@media (max-width: 700px) {
+  .product-details {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .product-details__button {
+    width: 100%;
+  }
+}

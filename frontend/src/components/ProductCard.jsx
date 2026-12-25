@@ -1,11 +1,11 @@
+import { Link } from 'react-router-dom'
 import './ProductCard.css'
 
 // A reusable card that displays ONE product.
 // It receives everything it needs through props:
-//   product        -> the product object (name, price, image, ...)
-//   onViewDetails  -> function to run when "View Details" is clicked
-//   onAddToCart    -> function to run when "Add to Cart" is clicked
-function ProductCard({ product, onViewDetails, onAddToCart }) {
+//   product      -> the product object (id, name, price, image, ...)
+//   onAddToCart  -> function to run when "Add to Cart" is clicked
+function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
       <img
@@ -23,13 +23,10 @@ function ProductCard({ product, onViewDetails, onAddToCart }) {
       </div>
 
       <div className="product-card__actions">
-        <button
-          type="button"
-          className="btn btn--secondary"
-          onClick={() => onViewDetails(product)}
-        >
+        {/* Link changes the URL to /products/1, /products/2, ... without reloading the page */}
+        <Link to={`/products/${product.id}`} className="btn btn--secondary">
           View Details
-        </button>
+        </Link>
         <button
           type="button"
           className="btn btn--primary"

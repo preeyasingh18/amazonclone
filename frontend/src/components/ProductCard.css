@@ -52,38 +52,7 @@
   padding: 16px;
 }
 
-.btn {
+/* Buttons share the row equally (base .btn styles live in index.css) */
+.product-card__actions .btn {
   flex: 1;
-  padding: 8px 10px;
-  font-size: 14px;
-  font-family: inherit;
-  border-radius: 20px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn:focus-visible {
-  outline: 2px solid #007185;
-  outline-offset: 2px;
-}
-
-.btn--primary {
-  background: #ffd814;
-  border-color: #fcd200;
-  color: #111;
-}
-
-.btn--primary:hover {
-  background: #f7ca00;
-}
-
-.btn--secondary {
-  background: #fff;
-  border-color: #bbb;
-  color: #111;
-}
-
-.btn--secondary:hover {
-  background: #f3f3f3;
 }

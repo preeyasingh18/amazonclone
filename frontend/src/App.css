@@ -1,12 +1,84 @@
 .site-header {
   background: #131921;
-  padding: 14px 24px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-header__nav .btn {
+  padding: 6px 16px;
+}
+
+.site-header__greeting {
+  color: #fff;
+  font-size: 14px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header__link {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.site-header__link:hover {
+  text-decoration: underline;
+}
+
+.site-header__cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-header__cart-count {
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  color: #111;
+  background: #ffd814;
+  border-radius: 11px;
+}
+
+/* Short pop-up message at the bottom of the screen */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  font-size: 14px;
+  color: #fff;
+  background: #232f3e;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.toast--error {
+  background: #b12704;
 }
 
 .site-header__logo {
   color: #fff;
   font-size: 22px;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .page {

@@ -107,3 +107,39 @@ A running record of every prompt given to Claude in this project, with a short s
 **Summary:** Backend: `server.js`, `config/db.js` and `seed.js` updated so an empty `MONGO_URI` serves fallback data from `data/products.js`. Frontend: installed axios, created `.env`, `.env.example` and `src/services/api.js`, updated `.gitignore`, and changed `src/App.jsx` / `App.css` to fetch from the backend with loading, error and empty states.
 
 **Status:** Completed — backend restarted and returns 8 products (fallback data); lint and build pass; needs a visual check in the browser. MongoDB path still untested until `MONGO_URI` is added
+
+---
+
+## Entry #8 — 2026-12-25 19:14 IST
+
+**Prompt:**
+
+> Add routing with react-router-dom in frontend/ and create a separate Product Details page in frontend/src/pages/. Clicking 'View Details' on a product card should navigate to /products/:id. On the backend, add a GET /api/products/:id endpoint that fetches one product by ID from MongoDB (with basic error handling for invalid IDs). Display the product image, name, price, full description, and an 'Add to Cart' button. Explain how URL params work."
+
+**Summary:** Frontend: installed react-router-dom; added `src/pages/ProductList.jsx`, `ProductDetails.jsx` (+ `.css`) and `NotFound.jsx`; `App.jsx` now holds the header and routes; `main.jsx`, `ProductCard.jsx`, `services/api.js`, `App.css`, `index.css` and `ProductCard.css` updated. Backend: added GET `/api/products/:id` to `server.js`.
+
+**Status:** Completed — endpoint tested against MongoDB (200 for valid ids, 404 for missing, 400 for invalid); lint and build pass; needs a visual check in the browser
+
+---
+
+## Entry #9 — 2026-12-25 19:24 IST
+
+**Prompt:**
+
+> "Implement beginner-friendly, secure authentication across backend/ and frontend/. Create a User model in backend/models/User.js, hash passwords with bcryptjs, and add signup/login/logout endpoints using JWT (jsonwebtoken). Build simple Signup and Login pages in frontend/src/pages/, store the auth state cleanly, and show a Logout button when logged in. Keep secret keys in .env. Explain the signup, hashing, login, and logout flow simply."
+
+**Summary:** Backend: installed bcryptjs, jsonwebtoken and cookie-parser; added `models/User.js`, `routes/authRoutes.js` (signup, login, logout, me) and `middleware/auth.js`; updated `server.js`, `.env` (generated `JWT_SECRET`, `CLIENT_URL`) and `.env.example`. Frontend: added `pages/Signup.jsx`, `pages/Login.jsx`, `pages/AuthForm.css`, `context/authContext.js` and `context/AuthProvider.jsx`; updated `services/api.js`, `App.jsx`, `App.css` and `main.jsx`.
+
+**Status:** Completed — signup, login, logout and error cases tested against the live backend and MongoDB; lint and build pass; pages need a visual check in the browser
+
+---
+
+## Entry #10 — 2026-12-25 19:34 IST
+
+**Prompt:**
+
+> "Build a shopping cart feature. Users should be able to add products, remove products, increase/decrease quantities, and see the live total price. Start with a Cart page in frontend/src/pages/ and a navbar cart count. Persist the cart in MongoDB for logged-in users via backend routes in backend/. Test all cart actions and explain how the frontend state stays in sync with the database."
+
+**Summary:** Backend: added `models/Cart.js` and `routes/cartRoutes.js` (GET cart, add item, set quantity, remove item; logged-in users only) and mounted them in `server.js`. Frontend: added `pages/Cart.jsx`, `pages/Cart.css`, `context/cartContext.js` and `context/CartProvider.jsx`; updated `services/api.js`, `App.jsx` (navbar cart count, toast, route), `App.css`, `main.jsx`, `ProductList.jsx`, `ProductDetails.jsx`, `Login.jsx` and `AuthForm.css`.
+
+**Status:** Completed — 26 backend cart checks pass against MongoDB (add, remove, quantity changes, totals, invalid input, persistence across logins, separate carts per user); lint and build pass; Cart page needs a visual check in the browser

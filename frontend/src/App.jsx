@@ -1,90 +1,87 @@
-import { useEffect, useState } from 'react'
-import { getProducts } from './services/api'
-import ProductCard from './components/ProductCard'
+import { Link, Route, Routes, useNavigate } from 'react-router-dom'
+import { useAuth } from './context/authContext'
+import { useCart } from './context/cartContext'
+import ProductList from './pages/ProductList'
+import ProductDetails from './pages/ProductDetails'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import Cart from './pages/Cart'
+import NotFound from './pages/NotFound'
 import './App.css'
 
+// App is the frame shared by every page: the header stays put,
+// and <Routes> swaps the page underneath based on the URL.
 function App() {
-  const [products, setProducts] = useState([])
-  const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'success'
-  const [attempt, setAttempt] = useState(0) // changing this re-runs the fetch
+  const { user, loading, logout } = useAuth()
+  const { cart, notice } = useCart()
+  const navigate = useNavigate()
 
-  // Runs once when the page loads, and again whenever "attempt" changes
-  useEffect(() => {
-    let ignore = false // prevents updating state if the component has gone away
-
-    getProducts()
-      .then((data) => {
-        if (ignore) return
-        setProducts(data)
-        setStatus('success')
-      })
-      .catch((error) => {
-        if (ignore) return
-        console.error('Could not load products:', error.message)
-        setStatus('error')
-      })
-
-    return () => {
-      ignore = true
+  async function handleLogout() {
+    try {
+      await logout()
+      navigate('/')
+    } catch {
+      alert('We couldn’t log you out. Check that the backend is running, then try again.')
     }
-  }, [attempt])
-
-  function handleRetry() {
-    setStatus('loading')
-    setAttempt(attempt + 1)
-  }
-
-  // For now these just show a message.
-  // Later they can open a details page and update a real cart.
-  function handleViewDetails(product) {
-    alert(`Details for: ${product.name}`)
-  }
-
-  function handleAddToCart(product) {
-    alert(`${product.name} added to cart`)
   }
 
   return (
     <>
       <header className="site-header">
-        <span className="site-header__logo">ShopClone</span>
+        <Link to="/" className="site-header__logo">
+          ShopClone
+        </Link>
+
+        {/* While we are still checking the login, show nothing to avoid a flicker */}
+        {!loading && (
+          <nav className="site-header__nav">
+            <Link to="/cart" className="site-header__link site-header__cart">
+              Cart
+              <span className="site-header__cart-count" aria-label={`${cart.itemCount} items in cart`}>
+                {cart.itemCount}
+              </span>
+            </Link>
+
+            {user ? (
+              <>
+                <span className="site-header__greeting">Hello, {user.name}</span>
+                <button type="button" className="btn btn--secondary" onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="site-header__link">
+                  Log in
+                </Link>
+                <Link to="/signup" className="btn btn--primary">
+                  Sign up
+                </Link>
+              </>
+            )}
+          </nav>
+        )}
       </header>
 
       <main className="page">
-        <h1 className="page__title">Products</h1>
-
-        {status === 'loading' && (
-          <p className="page__message" role="status">
-            Loading products…
-          </p>
-        )}
-
-        {status === 'error' && (
-          <div className="page__message page__message--error" role="alert">
-            <p>We couldn’t load the products. Check that the backend is running, then try again.</p>
-            <button type="button" className="btn btn--primary" onClick={handleRetry}>
-              Try again
-            </button>
-          </div>
-        )}
-
-        {status === 'success' && products.length === 0 && (
-          <p className="page__message">No products yet.</p>
-        )}
-
-        {status === 'success' && products.length > 0 && (
-          <div className="product-grid">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onViewDetails={handleViewDetails}
-                onAddToCart={handleAddToCart}
-              />
-            ))}
-          </div>
-        )}
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          {/* ":id" is a URL param: it matches /products/1, /products/2, ... */}
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/cart" element={<Cart />} />
+          {/* "*" matches any URL that no route above matched */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
+
+      {/* Short pop-up message, e.g. "Smart Watch added to cart" */}
+      {notice && (
+        <div className={`toast toast--${notice.type}`} role="status">
+          {notice.text}
+        </div>
+      )}
     </>
   )
 }

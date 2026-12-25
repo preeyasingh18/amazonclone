@@ -1,0 +1,91 @@
+/* Shared by the Login and Signup pages */
+
+.auth-card {
+  max-width: 380px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.auth-card__title {
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.auth-card__error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #b12704;
+  background: #fdf3f1;
+  border: 1px solid #e6b8ae;
+  border-radius: 6px;
+}
+
+.auth-card__info {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #0f4c5c;
+  background: #eef7f9;
+  border: 1px solid #b6d9e0;
+  border-radius: 6px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+.field__input:focus {
+  outline: 2px solid #007185;
+  outline-offset: 1px;
+  border-color: #007185;
+}
+
+.field__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #555;
+}
+
+.auth-card__submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+}
+
+.auth-card__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-card__switch {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.auth-card__switch a {
+  color: #007185;
+}
