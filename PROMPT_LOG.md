@@ -143,3 +143,35 @@ A running record of every prompt given to Claude in this project, with a short s
 **Summary:** Backend: added `models/Cart.js` and `routes/cartRoutes.js` (GET cart, add item, set quantity, remove item; logged-in users only) and mounted them in `server.js`. Frontend: added `pages/Cart.jsx`, `pages/Cart.css`, `context/cartContext.js` and `context/CartProvider.jsx`; updated `services/api.js`, `App.jsx` (navbar cart count, toast, route), `App.css`, `main.jsx`, `ProductList.jsx`, `ProductDetails.jsx`, `Login.jsx` and `AuthForm.css`.
 
 **Status:** Completed — 26 backend cart checks pass against MongoDB (add, remove, quantity changes, totals, invalid input, persistence across logins, separate carts per user); lint and build pass; Cart page needs a visual check in the browser
+
+---
+
+## Entry #11 — 2026-12-25 19:48 IST
+
+**Prompt:**
+
+> "Create a simple Checkout page in frontend/src/pages/ with inputs for name, phone number, and delivery address, plus an order summary, total amount, and a 'Place Order' button (no real payment gateway). Create an Order model and a POST /api/orders endpoint in backend/ to save orders in MongoDB and clear the user's cart. After placing an order, show an order confirmation message with the order ID."
+
+**Summary:** Backend: added `models/Order.js`, `routes/orderRoutes.js` (POST `/api/orders`) and `utils/cart.js` (cart helpers moved out of `routes/cartRoutes.js`); mounted the route in `server.js`. Frontend: added `pages/Checkout.jsx` and `pages/Checkout.css`; updated `services/api.js`, `context/CartProvider.jsx`, `context/cartContext.js`, `pages/Cart.jsx` / `Cart.css` (checkout button) and `App.jsx` (route).
+
+**Status:** Completed — 11 order checks pass against MongoDB (order saved with correct total, cart cleared, invalid details and empty cart rejected); cart tests still pass; lint and build pass; Checkout page needs a visual check in the browser
+
+---
+
+## Entry #12 — 2026-12-26 20:28 IST
+
+**Prompt:**
+
+> Prepare my C:\Amazonclone project for deployment with the frontend on Vercel, the backend on Render, and the database on MongoDB Atlas.
+>
+> Check backend/routes/authRoutes.js and backend/server.js: update cookie options so httpOnly JWT cookies work across different domains in production (sameSite: 'none' and secure: true when NODE_ENV === 'production', keeping sameSite: 'lax' and secure: false locally). Also set app.set('trust proxy', 1) if needed for Render.
+>
+> Verify CORS uses process.env.CLIENT_URL cleanly with credentials: true and handles trailing slashes safely.
+>
+> Check frontend/ for any hardcoded localhost:5000 URLs outside the fallback in services/api.js, and add a frontend/vercel.json rewrite rule so refreshing routes like /products/3, /cart, or /checkout on Vercel never gives a 404.
+>
+> Confirm npm run build inside frontend/ passes cleanly and no secrets are exposed. Tell me the exact environment variables I will need to set on Render and Vercel.
+
+**Summary:** Backend: `routes/authRoutes.js` cookie is now `SameSite=None; Secure` in production and `Lax` locally; `server.js` sets `trust proxy` in production, cleans `CLIENT_URL` (spaces, trailing slashes, comma-separated list) and rejects data-changing requests from other origins; `package.json` gained a Node `engines` field; `.env.example` updated. Frontend: added `vercel.json` (SPA rewrite); `services/api.js` strips a trailing slash from `VITE_API_URL`; `.env.example` updated.
+
+**Status:** Completed — 15 checks pass in production mode and 15 in local mode on trial servers; frontend lint and build pass; no secrets in the build or in tracked files. Not yet tested on real Vercel/Render domains

@@ -6,6 +6,7 @@ import ProductDetails from './pages/ProductDetails'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
 import NotFound from './pages/NotFound'
 import './App.css'
 
@@ -71,6 +72,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
           {/* "*" matches any URL that no route above matched */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -10,6 +10,7 @@ export const CartContext = createContext(null)
 //   busy     -> true while a change is being saved
 //   notice   -> a short message to show the user, or null
 //   addToCart(productId), updateQuantity(productId, quantity), removeFromCart(productId)
+//   placeOrder({ name, phone, address }) -> returns the saved order
 export function useCart() {
   const value = useContext(CartContext)
   if (!value) {

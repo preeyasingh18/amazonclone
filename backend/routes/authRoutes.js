@@ -8,13 +8,26 @@ const router = express.Router()
 
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000 // in milliseconds
 
-// Settings for the login cookie
-const cookieOptions = {
+// true on Render (where NODE_ENV=production), false on your own computer
+const isProduction = process.env.NODE_ENV === 'production'
+
+// Settings for the login cookie.
+//
+// Locally the frontend and backend are both on "localhost", which the browser
+// treats as one site, so sameSite 'lax' works and blocks other websites.
+//
+// In production they live on DIFFERENT domains (Vercel and Render). The browser
+// only sends a cookie across domains when it is sameSite 'none', and it only
+// accepts sameSite 'none' when the cookie is also secure (HTTPS only).
+// Because 'none' no longer blocks other websites, server.js checks the Origin
+// of every request that changes data.
+const baseCookieOptions = {
   httpOnly: true, // JavaScript in the browser cannot read it (protects against XSS)
-  sameSite: 'lax', // not sent on requests started by other websites (protects against CSRF)
-  secure: process.env.NODE_ENV === 'production', // HTTPS only once deployed
-  maxAge: SEVEN_DAYS,
+  sameSite: isProduction ? 'none' : 'lax',
+  secure: isProduction, // HTTPS only once deployed
 }
+
+const cookieOptions = { ...baseCookieOptions, maxAge: SEVEN_DAYS }
 
 // Creates a signed token that says "this is user X" and stores it in a cookie
 function sendLoginCookie(res, user) {
@@ -107,7 +120,8 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
   // Tell the browser to delete the cookie. Without it, the user is logged out.
-  res.clearCookie(COOKIE_NAME, { httpOnly: true, sameSite: 'lax', secure: cookieOptions.secure })
+  // The options must match the ones used to set it, or the browser keeps the cookie.
+  res.clearCookie(COOKIE_NAME, baseCookieOptions)
   res.json({ message: 'Logged out' })
 })
 

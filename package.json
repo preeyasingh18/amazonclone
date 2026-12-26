@@ -1,0 +1,13 @@
+{
+  "name": "amazonclone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root helper scripts for running the frontend and backend together during local development",
+  "scripts": {
+    "dev": "concurrently --names backend,frontend --prefix-colors blue,green \"npm start --prefix backend\" \"npm run dev --prefix frontend\"",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,9 +1,13 @@
 import axios from 'axios'
 
 // One shared Axios instance for the whole app.
-// The backend address comes from frontend/.env (VITE_API_URL).
+// The backend address comes from VITE_API_URL: frontend/.env on your computer,
+// or the Environment Variables setting on Vercel. A trailing slash is removed
+// so "https://api.example.com/" does not turn into "//api/products".
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '')
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
+  baseURL: API_URL,
   timeout: 10000, // give up after 10 seconds instead of waiting forever
   withCredentials: true, // send and receive the login cookie
 })
@@ -65,6 +69,15 @@ export async function updateCartItem(productId, quantity) {
 
 export async function removeCartItem(productId) {
   const response = await api.delete(`/api/cart/items/${productId}`)
+  return response.data
+}
+
+// ---------- Orders ----------
+
+// POST /api/orders -> places an order from the saved cart.
+// Returns { order, cart } where cart is the now-empty cart.
+export async function placeOrder(details) {
+  const response = await api.post('/api/orders', details)
   return response.data
 }
 

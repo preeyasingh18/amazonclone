@@ -78,9 +78,23 @@ function CartProvider({ children }) {
     return saveChange(() => api.removeCartItem(productId))
   }
 
+  // Places an order from the saved cart. The backend replies with the new order
+  // AND the now-empty cart, so the navbar count drops to 0 straight away.
+  // Errors are passed on to the caller (the Checkout page shows them in the form).
+  async function placeOrder(details) {
+    setBusy(true)
+    try {
+      const { order, cart: emptiedCart } = await api.placeOrder(details)
+      setSaved({ userId, cart: emptiedCart })
+      return order
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <CartContext.Provider
-      value={{ cart, loading, busy, notice, addToCart, updateQuantity, removeFromCart }}
+      value={{ cart, loading, busy, notice, addToCart, updateQuantity, removeFromCart, placeOrder }}
     >
       {children}
     </CartContext.Provider>

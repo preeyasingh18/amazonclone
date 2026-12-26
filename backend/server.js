@@ -8,15 +8,46 @@ import Product from './models/Product.js'
 import sampleProducts from './data/products.js'
 import authRoutes from './routes/authRoutes.js'
 import cartRoutes from './routes/cartRoutes.js'
+import orderRoutes from './routes/orderRoutes.js'
 
 // 2. Create the server app and choose a port
 const app = express()
 const PORT = process.env.PORT || 5000
 
+// Render (like most hosts) puts a proxy in front of the app. This tells Express
+// to trust it, so it knows the original request came in over HTTPS.
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1)
+}
+
+// The address(es) of our frontend, from CLIENT_URL. We tidy the value so small
+// mistakes don't break logins: spaces and trailing slashes are removed, because
+// the browser sends "https://my-app.vercel.app", never "https://my-app.vercel.app/".
+// Several addresses can be given, separated by commas.
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
+
 // 3. Middleware: code that runs on every request before our routes
 // cors: lets the React app (a different address) call this API.
 // origin: only OUR frontend is allowed. credentials: allows the login cookie to be sent.
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }))
+app.use(cors({ origin: allowedOrigins, credentials: true }))
+
+// Extra safety for requests that change data (POST, PATCH, DELETE...).
+// Browsers always say which website a request came from (the Origin header).
+// If it is not our frontend, refuse it, so another website can never use a
+// visitor's login cookie to act on their behalf.
+app.use((req, res, next) => {
+  const isReadOnly = ['GET', 'HEAD', 'OPTIONS'].includes(req.method)
+  const origin = req.headers.origin
+
+  if (!isReadOnly && origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({ message: 'Requests from this website are not allowed' })
+  }
+  next()
+})
+
 app.use(express.json()) // lets the server read JSON sent in request bodies
 app.use(cookieParser()) // lets the server read cookies (req.cookies)
 
@@ -70,6 +101,9 @@ app.use('/api/auth', requireDatabase, authRoutes)
 // The shopping cart lives in routes/cartRoutes.js (logged-in users only)
 app.use('/api/cart', requireDatabase, cartRoutes)
 
+// Placing orders lives in routes/orderRoutes.js (logged-in users only)
+app.use('/api/orders', requireDatabase, orderRoutes)
+
 // ":id" is a URL param. For /api/products/3, req.params.id is the string "3".
 app.get('/api/products/:id', async (req, res) => {
   // Our product ids are whole numbers (1, 2, 3...). Reject anything else,
@@ -100,4 +134,5 @@ app.get('/api/products/:id', async (req, res) => {
 app.listen(PORT, () => {
   const source = usingDatabase ? 'MongoDB' : 'local fallback data'
   console.log(`Server running at http://localhost:${PORT} (products from ${source})`)
+  console.log(`Accepting requests from: ${allowedOrigins.join(', ')}`)
 })

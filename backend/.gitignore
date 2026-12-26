@@ -6,5 +6,10 @@ node_modules
 .env.*
 !.env.example
 
+# Build output
+dist
+
 # Logs
+logs
 *.log
+npm-debug.log*

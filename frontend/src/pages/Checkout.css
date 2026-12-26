@@ -1,0 +1,144 @@
+.checkout-empty__text {
+  margin: 0 0 16px;
+}
+
+/* Form on the left, order summary on the right */
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.checkout__form,
+.checkout__summary {
+  padding: 20px 24px 24px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.checkout__heading {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.checkout__address {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.checkout__submit {
+  margin-top: 4px;
+  padding: 10px 40px;
+  font-size: 15px;
+}
+
+.checkout__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.checkout__note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.summary-list__quantity {
+  color: #555;
+  white-space: nowrap;
+}
+
+.summary-list__price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.checkout__total strong {
+  font-size: 22px;
+  color: #b12704;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Order confirmation */
+.confirmation {
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 32px 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-top: 4px solid #067d62;
+  border-radius: 8px;
+}
+
+.confirmation__title {
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #067d62;
+}
+
+.confirmation__text {
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.confirmation__id {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 8px 14px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 16px;
+  background: #f3f3f3;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: all; /* one click selects the whole ID for copying */
+}
+
+.confirmation__button {
+  margin-top: 16px;
+  padding: 9px 28px;
+}
+
+/* On small screens, show the summary first, then the form */
+@media (max-width: 800px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout__summary {
+    order: -1;
+  }
+
+  .checkout__submit {
+    width: 100%;
+  }
+}

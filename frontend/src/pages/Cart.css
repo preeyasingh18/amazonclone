@@ -157,6 +157,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.cart__checkout {
+  display: block;
+  margin-top: 16px;
+  padding: 9px 10px;
+}
+
 /* On small screens, put the total below the items */
 @media (max-width: 800px) {
   .cart {

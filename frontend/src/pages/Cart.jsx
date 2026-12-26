@@ -107,6 +107,9 @@ function Cart() {
             Total ({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})
           </p>
           <p className="cart__summary-total">{formatPrice(cart.total)}</p>
+          <Link to="/checkout" className="btn btn--primary cart__checkout">
+            Proceed to checkout
+          </Link>
         </aside>
       </div>
     </>

@@ -1,4 +1,4 @@
-# Applies to the whole project (frontend/ and backend/)
+# Applies to the whole project (root, frontend/ and backend/)
 
 # Installed packages (recreated by "npm install")
 node_modules
@@ -8,6 +8,10 @@ node_modules
 .env.*
 !.env.example
 
-# Build output and logs
+# Build output
 dist
+
+# Logs
+logs
 *.log
+npm-debug.log*
